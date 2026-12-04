@@ -1,0 +1,32 @@
+{
+  "name": "@oneprolabs/aimychats-cloud",
+  "version": "0.1.0",
+  "description": "AIMyChats cloud Skill and Codex installer for Devify",
+  "type": "module",
+  "bin": {
+    "aimychats-cloud": "bin/aimychats-cloud.js"
+  },
+  "files": [
+    "bin",
+    "SETUP.md",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "smol-toml": "1.6.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oneprolabs/aimychats-cloud.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
