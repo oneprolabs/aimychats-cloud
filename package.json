@@ -1,7 +1,7 @@
 {
   "name": "@oneprolabs/aimychats-cloud",
-  "version": "0.1.0",
-  "description": "AIMyChats cloud Skill and Codex installer for Devify",
+  "version": "0.1.1",
+  "description": "AIMyChats cloud Skill and MCP installer for Devify",
   "type": "module",
   "bin": {
     "aimychats-cloud": "bin/aimychats-cloud.js"

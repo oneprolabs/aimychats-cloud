@@ -1,7 +1,7 @@
 ---
 name: aimychats-cloud
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 description: Find existing Devify events and evidence, my chat-derived to-dos, and generated reports in an authorized personal space. Use for 「查事件」「查待办」 and existing reports, including when the desktop AIMyChats Skill is installed. Use the desktop Skill for chat transcripts or a new summary from chat messages.
 ---
 
