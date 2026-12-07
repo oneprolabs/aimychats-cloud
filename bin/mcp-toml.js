@@ -28,9 +28,14 @@ export function configureToml(text, url, token) {
     throw new Error('The managed connection block could not be read.')
   }
   const entry = {
+    __proto__: null,
     ...current,
     url,
-    http_headers: { ...current?.http_headers, Authorization: 'Bearer ' + token }
+    http_headers: {
+      __proto__: null,
+      ...current?.http_headers,
+      Authorization: 'Bearer ' + token
+    }
   }
   const block =
     start +
@@ -43,8 +48,10 @@ export function configureToml(text, url, token) {
     : original + (original ? '\n\n' : '') + block + '\n'
 
   const expected = {
+    // Match the null-prototype tables returned by the TOML parser.
+    __proto__: null,
     ...config,
-    mcp_servers: { ...config.mcp_servers, [key]: entry }
+    mcp_servers: { __proto__: null, ...config.mcp_servers, [key]: entry }
   }
   try {
     if (isDeepStrictEqual(parse(updated), expected)) return updated
