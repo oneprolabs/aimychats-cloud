@@ -27,7 +27,7 @@ export async function configureCodexOAuth(path, url) {
       (header.endsWith('\r') ? '\r' : '')
   )
   delete entry.oauth_client_id
-  entry.oauth = { client_id: codexOAuthClientId }
+  entry.oauth = { __proto__: null, client_id: codexOAuthClientId }
   if (!isDeepStrictEqual(parse(updated), config))
     throw new Error('Set the registered OAuth client ID in the AIMyChats MCP entry before signing in.')
 
