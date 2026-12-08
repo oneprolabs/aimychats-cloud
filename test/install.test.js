@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { parse } from 'smol-toml'
 
 import { run } from '../bin/aimychats-cloud.js'
-import { devifyOrigin } from '../bin/devify.js'
+import { devifyOrigin, verify } from '../bin/devify.js'
 
 const code = 'test-single-use-connection-code'
 const credential = 'private-test-credential'
@@ -451,4 +451,17 @@ test('automatic installation completes native authorization before saving the Sk
   assert.deepEqual(output, [{ installed: true, authorization: 'native-oauth' }])
   assert.match(await readFile(skill, 'utf8'), /name: aimychats-cloud/)
   assert.equal(await readFile(config, 'utf8'), original)
+})
+
+test('only a confirmed expired credential gets a reauthorization message', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ error: 'invalid_token', reason: 'credential_expired' }, { status: 401 })
+  )
+  await assert.rejects(verify(origin + '/api/mcp', credential), /authorization has expired/)
+  fetch.mock.mockImplementation(async () =>
+    Response.json({ error: 'invalid_token' }, { status: 401 })
+  )
+  await assert.rejects(verify(origin + '/api/mcp', credential), /could not verify/)
+  fetch.mock.mockImplementation(async () => { throw new Error('network unavailable') })
+  await assert.rejects(verify(origin + '/api/mcp', credential), /network unavailable/)
 })
