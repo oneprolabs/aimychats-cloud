@@ -85,7 +85,7 @@ export async function verify(url, token) {
   const init = await rpc('initialize', {
     protocolVersion: '2025-03-26',
     capabilities: {},
-    clientInfo: { name: 'aimychats-cloud-installer', version: '0.1.1' }
+    clientInfo: { name: 'aimychats-cloud-installer', version: '0.1.2' }
   })
   if (typeof init.protocolVersion !== 'string') {
     throw new Error('Devify did not return an MCP protocol version.')

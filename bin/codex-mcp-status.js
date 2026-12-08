@@ -44,7 +44,7 @@ export function verifyCodexTools(name, { cwd, env }) {
     send({
       id: 1,
       method: 'initialize',
-      params: { clientInfo: { name: 'aimychats-cloud-installer', version: '0.1.1' } }
+      params: { clientInfo: { name: 'aimychats-cloud-installer', version: '0.1.2' } }
     })
   })
   return result.finally(() => {
