@@ -34,6 +34,14 @@ async function post(url, body, headers = {}) {
         'The connection code is invalid or expired. Copy a new prompt in Devify.'
       )
     }
+    if (response.status === 401 && url.endsWith('/api/mcp')) {
+      const error = await response.json().catch(() => null)
+      if (error?.reason === 'credential_expired') {
+        throw new Error(
+          'AIMyChats Cloud authorization has expired. Reauthorize in Devify under Devices & settings → Agent integrations.'
+        )
+      }
+    }
     throw new Error('Devify could not verify the connection.')
   }
   return response
